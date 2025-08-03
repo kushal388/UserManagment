@@ -1,0 +1,66 @@
+cuurent folder this code will be used fro password encryption and jWT tokens and validation 
+andd add middle ware to profile trancation and whishist....
+
+
+Diffrent type of algorith we have to encryption
+
+1)AES : Advance encryption algorithm standard
+2)DES : Data encryption algorith standard
+3)DDDES : 
+4)MBify
+5)SHA265
+
+
+ (registration in code) 
+salt ==> suppose  two user are using smae password then wilth the help of salt only we cna generate random strings for hashing
+
+***NOTE***
+after saving hasing password 
+we dont need to use the same password crated by hsing we can just compare
+(Login section in code)
+
+
+use of ***  JWT authentication ****************
+[JSON WEB TOKEN] alternate PASSPORT
+
+if we open a flipkart in one page when we search for something it redicrect to otherpage
+do we need to login again? ==> no right 
+it can be saved by tokens 
+when user logged in first with email and pass it will created necrypted tokens
+that token have expiration 
+this token can store in localstoragr,cookies.........
+
+[refer JWT token.img]
+
+
+*******************************
+for example when we routr trancation adn whishlist page we dotnt need to login again and again
+we can use  the token save dheader itself by this no need to lgin again and again...
+
+and for profile , transcation, wihslist 
+will build a custom payload to check the authentication before sending too
+
+router,get('/", verify_token , profile)
+router,get('/", verify_token , transcation)
+router,get('/", verify_token , wishlist)
+
+her mdiddleware verify_token checks the  user before sending to tprofile, trancastion an d wshlist...
+
+//  what is middleware : 1) Middleware  is a function in express JS that runs 
+between request and response.
+2)it can modify the response
+3)constinue to next middleware by next()
+
+// what are components in HTTP  request
+
+1) REQUEST LINE  -> method like GET,POST.... URL ,HTTP version
+2) HEADERS -> metadata (content-type , authorization , authentication [sending tokens] )
+3)BODY -> datta sent with req ( json, input , payload) 
+4) METHOD -> get post ,put, delet
+5) URL  -> resource for acess
+
+-----------------------------------------------------------------------------
+<previous folder>
+his folder up to register , login ,profle
+for passwordencryption refernext folder 
+</previous>
